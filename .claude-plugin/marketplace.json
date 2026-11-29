@@ -10,12 +10,14 @@
   "plugins": [
     {
       "name": "mborne-skills",
-      "description": "Collection de skills : marp-geodata (présentations Marp à la charte Géodata Paris), uv-pytorch-cuda (projets uv avec PyTorch sur GPU CUDA).",
+      "description": "Collection de skills : marp-geodata (présentations Marp à la charte Géodata Paris), uv-pytorch-cuda (projets uv avec PyTorch sur GPU CUDA), docs-quality et docs-review (qualité et revue de documentation MkDocs / Zensical).",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/marp-geodata",
-        "./skills/uv-pytorch-cuda"
+        "./skills/uv-pytorch-cuda",
+        "./skills/docs-quality",
+        "./skills/docs-review"
       ]
     }
   ]

@@ -21,6 +21,8 @@ pour Claude Code / Claude.
 | --- | --- |
 | [marp-geodata](skills/marp-geodata/README.md) | Présentations [Marp](https://marp.app/) conformes à la [charte graphique de Géodata Paris](https://geodata-paris.fr/fr/charte-graphique-et-outils) (thème `geodata` + règles d'écriture de la marque). |
 | [uv-pytorch-cuda](skills/uv-pytorch-cuda/README.md) | Projets [uv](https://docs.astral.sh/uv/) installant PyTorch sur GPU CUDA (index `download.pytorch.org` explicite, `tool.uv.sources`, variantes CPU/ROCm/XPU), d'après [Using uv with PyTorch](https://docs.astral.sh/uv/guides/integration/pytorch/). |
+| [docs-quality](skills/docs-quality/README.md) | Référentiel qualité d'une documentation Markdown (MkDocs, Zensical) : une page = un rôle selon son type, concision, maillage, absence de duplication, métadonnées, avec grille de revue et script de mesures (`.docs-quality.yml`). |
+| [docs-review](skills/docs-review/README.md) | Revue d'une rubrique ou d'un thème de documentation s'appuyant sur `docs-quality` : périmètre, mesures, contrôle page par page, doublons, rapport de constats et lots de corrections. |
 
 ## Installation
 
