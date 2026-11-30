@@ -2,31 +2,20 @@
 # requires-python = ">=3.10"
 # dependencies = ["pyyaml>=6"]
 # ///
-"""Quality metrics for a Markdown documentation (MkDocs / Zensical).
+"""Quality metrics for a folder of Markdown documentation pages.
 
 Computes for each page: type, description, tags, word count (excluding YAML
 front matter, fenced code blocks and HTML comments), outbound and inbound
 internal links, absolute links to the published site. Inbound links are
-computed over the whole site; the report is limited to the requested scope.
+computed over the whole folder; the report is limited to the requested scope.
+The MkDocs / Zensical configuration (nav, site_url, plugins) is optional.
 
 Usage (from the repository root):
 
-    uv run .claude/skills/docs-quality/scripts/metrics.py [--scope docs/devops] [--format json]
+    uv run .claude/skills/md-quality/scripts/metrics.py [--scope docs/devops] [--format json]
 
-Optional configuration `.docs-quality.yml`:
-
-    max_words:                  # maximum word count (excluding code) per page type; 0 = no limit
-      Concept: 600
-    default_max_words: 800      # types without an explicit limit
-    required_fields: [type, description]  # required front matter fields (none by default)
-    description: {min: 80, max: 160}      # length checked when a description is present
-    fallback_types: [Document]  # fallback types to report (page to reclassify or missing type)
-    vocabulary: [...]           # allowed tags (check disabled when empty)
-    vocabulary_listings: [tags] # adds the include lists of named listings
-                                # (listings_map of the tags plugin in mkdocs.yml)
-    exclude: [...]              # globs relative to the docs folder (in addition to the
-                                # exclude plugin of mkdocs.yml)
-    site_url: https://...       # overrides site_url from mkdocs.yml
+Optional configuration `.md-quality.yml` at the repository root: see
+`references/configuration.md`.
 """
 
 from __future__ import annotations
@@ -152,7 +141,7 @@ def analyse(docs: Path, config: dict, mkdocs: dict) -> dict:
             "tags": meta.get("tags") or [],
             "words": len(re.findall(r"\w+", prose)),
             "links": INLINE_LINK.findall(prose) + REF_LINK.findall(prose),
-            "in_nav": rel in in_nav,
+            "in_nav": (rel in in_nav) if in_nav else None,
         }
 
     def site_page(link: str) -> Path | None:
@@ -199,7 +188,7 @@ def report(data: dict, config: dict, scope_prefix: str) -> dict:
     limit = lambda p: max_words.get(p["type"], default_max_words)
     scope_paths = {p["path"] for p in scope}
     return {
-        "scope": scope_prefix or "(whole site)",
+        "scope": scope_prefix or "(whole folder)",
         "pages": len(scope),
         "too_long": [
             {"path": p["path"], "type": p["type"], "words": p["words"], "max_words": limit(p)}
@@ -229,6 +218,9 @@ def report(data: dict, config: dict, scope_prefix: str) -> dict:
     }
 
 
+NAV_LABEL = {True: "yes", False: "no", None: "— (no nav)"}
+
+
 def to_markdown(r: dict) -> str:
     out = [f"# Metrics: {r['scope']}", "", f"Pages analysed: {r['pages']}", ""]
 
@@ -247,7 +239,7 @@ def to_markdown(r: dict) -> str:
             lambda x: f"| {x['path']} | {x['type']} | {x['words']} | {x['max_words']} |")
     section("Pages without outbound link to the site", r["no_outbound_link"], "| Page |", lambda x: f"| {x} |")
     section("Pages without inbound link in the text", r["no_inbound_link"], "| Page | In nav |",
-            lambda x: f"| {x['path']} | {'yes' if x['in_nav'] else 'no'} |")
+            lambda x: f"| {x['path']} | {NAV_LABEL[x['in_nav']]} |")
     section("Absolute links to the published site", r["absolute_links"], "| Page | Links |",
             lambda x: f"| {x['path']} | {x['links']} |")
     section("Pages with a fallback type", r["fallback_types"], "| Page | Type |",
@@ -262,8 +254,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--docs", default="docs", help="documentation source folder")
     parser.add_argument("--scope", default="", help="subfolder or file to analyse (e.g. docs/devops)")
-    parser.add_argument("--config", default=".docs-quality.yml", help="configuration file")
-    parser.add_argument("--mkdocs", default="mkdocs.yml", help="MkDocs / Zensical configuration")
+    parser.add_argument("--config", default=".md-quality.yml", help="configuration file")
+    parser.add_argument("--mkdocs", default="mkdocs.yml", help="MkDocs / Zensical configuration (optional)")
     parser.add_argument("--format", choices=("markdown", "json"), default="markdown")
     args = parser.parse_args()
 

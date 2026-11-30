@@ -3,11 +3,16 @@
 Présentations [Marp](https://marp.app/) conformes à la
 [charte graphique de Géodata Paris](https://geodata-paris.fr/fr/charte-graphique-et-outils)
 (thème `geodata` + règles d'écriture de la marque). Voir [SKILL.md](SKILL.md)
-pour les instructions de la skill.
+pour les instructions de la skill et
+[references/charte.md](references/charte.md) pour les règles de la charte.
+
+Exemple de demande : « fais-moi des slides marp pour mon cours à
+l'ENSG ».
 
 ![Aperçu du thème geodata](examples/apercu.png)
 
-Source de l'exemple : [`examples/exemple.md`](examples/exemple.md).
+Source de l'exemple : [`examples/exemple.md`](examples/exemple.md),
+à générer depuis un clone du dépôt :
 
 ```bash
 cd skills/marp-geodata

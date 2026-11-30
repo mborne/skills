@@ -1,20 +1,12 @@
-# docs-quality
+# Configuration
 
-Quality reference for a Markdown documentation (MkDocs, Zensical...):
-explicit objectives, one page = one role, conciseness adapted to the page
-type, links between pages, no duplication, consistent metadata, freshness.
-See [SKILL.md](SKILL.md) for usage,
-[references/objectives.md](references/objectives.md) for the objectives and
-[references/review-checklist.md](references/review-checklist.md) for the
-checklist.
-
-Example requests: « rédige une page sur X en respectant les objectifs
-qualité », « mesure la rubrique DevOps ». To review a set of pages, see the
-[docs-review](../docs-review/README.md) skill.
+Conventions expected by `scripts/metrics.py` and project configuration
+(`.md-quality.yml`). The quality rules themselves apply to any Markdown page
+(see `objectives.md`).
 
 ## Expected conventions
 
-The skill targets a docs-as-code repository in MkDocs / Zensical format:
+The metrics script targets a folder of Markdown pages and uses an MkDocs / Zensical configuration when there is one:
 
 | Item              | Expected                                                                                                                                                        | If missing                                                        |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -23,7 +15,7 @@ The skill targets a docs-as-code repository in MkDocs / Zensical format:
 | YAML front matter | `---` block at the top of the page                                                                                                                              | Page measured without metadata                                    |
 | `type`            | Page type (e.g. `Concept`, `How-to guide`), ideally documented in a typology page                                                                               | Default word limit; reported only if required (`required_fields`) |
 | `description`     | Summary of the page                                                                                                                                             | Length checked if present; reported only if required              |
-| `tags`            | List of tags (`tags` plugin)                                                                                                                                    | Tag checks skipped for the page                                   |
+| `tags`            | List of tags                                                                                                                                                    | Tag checks skipped for the page                                   |
 | Internal links    | Relative to the `.md` file (or to a folder containing `index.md` / `README.md`)                                                                                 | Absolute links to `site_url` are reported                         |
 | Code blocks       | Fenced with `` ``` `` or `~~~`                                                                                                                                  | Indented code is counted as text                                  |
 
@@ -41,19 +33,19 @@ tags:
 
 ## Metrics
 
-The [scripts/metrics.py](scripts/metrics.py) script (standalone
+The [scripts/metrics.py](../scripts/metrics.py) script (standalone
 [uv](https://docs.astral.sh/uv/) script, `pyyaml` dependency declared in the
 file header) measures the pages: length per type (words excluding code
 blocks), inbound and outbound links, absolute links to the published site,
 fallback types, metadata, single-page or out-of-vocabulary tags.
 
 ```bash
-uv run .claude/skills/docs-quality/scripts/metrics.py --scope docs/devops
+uv run .claude/skills/md-quality/scripts/metrics.py --docs docs --scope docs/devops
 ```
 
 ## Project configuration
 
-Project conventions are read from `.docs-quality.yml` at the repository root
+Project conventions are read from `.md-quality.yml` at the repository root
 (all keys are optional):
 
 ```yaml
