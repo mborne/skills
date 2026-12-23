@@ -29,6 +29,10 @@ pour Claude Code / Claude.
 > du thème `geodata-paris`, sous le nom
 > [`marp-geodata-paris`](https://github.com/mborne/marp-themes/blob/main/themes/geodata-paris/skill/marp-geodata-paris/README.md)
 > (voir [mborne/marp-themes#6](https://github.com/mborne/marp-themes/issues/6)).
+>
+> ```bash
+> npx skills add mborne/marp-themes --skill marp-geodata-paris
+> ```
 
 ## Installation
 
