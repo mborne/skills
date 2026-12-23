@@ -19,9 +19,16 @@ pour Claude Code / Claude.
 
 | Skill | Description |
 | --- | --- |
-| [marp-geodata](skills/marp-geodata/README.md) | Présentations [Marp](https://marp.app/) conformes à la [charte graphique de Géodata Paris](https://geodata-paris.fr/fr/charte-graphique-et-outils) (thème `geodata` + règles d'écriture de la marque). |
 | [uv-pytorch-cuda](skills/uv-pytorch-cuda/README.md) | Projets [uv](https://docs.astral.sh/uv/) installant PyTorch sur GPU CUDA (index `download.pytorch.org` explicite, `tool.uv.sources`, variantes CPU/ROCm/XPU), d'après [Using uv with PyTorch](https://docs.astral.sh/uv/guides/integration/pytorch/). |
 | [md-quality](skills/md-quality/README.md) | Qualité et revue d'une documentation Markdown (README, `docs/`, MkDocs...) : une page = un rôle, métadonnées, concision, maillage, sans duplication ; grille, script de mesures et rapport de revue. |
+
+> [!NOTE]
+> La skill `marp-geodata` (présentations Marp à la charte Géodata Paris) a
+> été déplacée dans le dépôt
+> [mborne/marp-themes](https://github.com/mborne/marp-themes), au plus près
+> du thème `geodata-paris`, sous le nom
+> [`marp-geodata-paris`](https://github.com/mborne/marp-themes/blob/main/themes/geodata-paris/skill/marp-geodata-paris/README.md)
+> (voir [mborne/marp-themes#6](https://github.com/mborne/marp-themes/issues/6)).
 
 ## Installation
 
@@ -32,7 +39,7 @@ pour Claude Code / Claude.
 npx skills add mborne/skills
 
 # Installer une skill spécifique
-npx skills add mborne/skills --skill marp-geodata
+npx skills add mborne/skills --skill md-quality
 ```
 
 ### Claude Code
@@ -61,16 +68,10 @@ personnelles) ou `.claude/skills/` d'un projet :
 
 ```bash
 git clone git@github.com:mborne/skills.git
-ln -s "$PWD/skills/skills/marp-geodata" ~/.claude/skills/marp-geodata
+ln -s "$PWD/skills/skills/md-quality" ~/.claude/skills/md-quality
 ```
 
 ## Licence
 
 Le code et la documentation de ce dépôt sont distribués sous licence
 [MIT](LICENSE).
-
-Cette licence **ne s'applique pas** aux logos et marques de tiers
-(notamment `skills/marp-geodata/assets/geodata-paris-logo-*.png`, également
-embarqués dans `skills/marp-geodata/theme/geodata.css`), qui restent la
-propriété de leurs détenteurs et dont l'usage est soumis à leurs règles
-(voir la [charte graphique de Géodata Paris](https://geodata-paris.fr/fr/charte-graphique-et-outils)).
